@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="900" height="360" rx="18" fill="#edf3e9"/>
+<path d="M0 260 C170 220 220 290 360 220 S620 210 900 130" fill="none" stroke="#d0dfcf" stroke-width="55"/>
+<path d="M-20 95 C160 130 220 40 390 100 S650 160 930 60" fill="none" stroke="#fff" stroke-width="18"/>
+<path d="M60 0 L180 360 M350 0 L300 360 M560 0 L640 360 M800 0 L740 360" stroke="#fff" stroke-width="10" fill="none"/>
+<path d="M0 180 L900 250 M0 325 L900 40" stroke="#fff" stroke-width="8" fill="none"/>
+<g font-family="Arial" fill="#496251" font-size="22" font-weight="bold"><text x="65" y="55">JAKARTA</text><text x="65" y="82" font-size="13" font-weight="normal">Peta ilustrasi kawasan</text></g>
+<g font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">
+<circle cx="260" cy="125" r="23" fill="#bd2632" stroke="#fff" stroke-width="7"/><text x="260" y="178" fill="#26352d">Jakarta Pusat</text>
+<circle cx="610" cy="105" r="23" fill="#d9a51d" stroke="#fff" stroke-width="7"/><text x="610" y="158" fill="#26352d">Kota Tua</text>
+<circle cx="690" cy="275" r="23" fill="#145b3d" stroke="#fff" stroke-width="7"/><text x="690" y="330" fill="#26352d">Setu Babakan</text>
+</g></svg>
