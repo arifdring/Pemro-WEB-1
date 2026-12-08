@@ -282,7 +282,7 @@ if (
       const player = document.createElement("audio");
 
       // Mengambil file MP3 dari folder assets.
-      player.src = "assets/musik-betawi.mp3";
+      player.src = "musik-betawi.mp3";
 
       // Menampilkan tombol play, pause, volume, dan durasi.
       player.controls = true;
