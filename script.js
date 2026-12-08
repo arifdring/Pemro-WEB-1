@@ -240,7 +240,7 @@ if (contactForm) {
    Musik diambil dari folder assets, bukan dari YouTube.
 
    Nama file musik:
-   assets/musik-betawi.mp3
+   musik-betawi.mp3
 
    Fitur:
    - Putar musik
