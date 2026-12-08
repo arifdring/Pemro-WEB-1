@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: menyatakan dokumen menggunakan standar HTML5. -->
+<html lang="id">
+<head>
+  <!-- HEAD: metadata, judul tab, dan tautan file pendukung. -->
+  <!-- META CHARSET: mengatur encoding karakter agar teks tampil benar. -->
+  <meta charset="UTF-8">
+  <!-- META VIEWPORT: membantu tampilan menyesuaikan lebar layar HP/tablet. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peta, audio, video, dan informasi tambahan kuliner Betawi.">
+  <title>Jelajah | Rasa Betawi</title>
+  <!-- LINK CSS: memanggil file style.css untuk mengatur desain halaman. -->
+  <link rel="stylesheet" href="style.css">
+  <!-- SCRIPT DEFER: memanggil JavaScript setelah HTML diproses. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- BODY: semua konten yang terlihat oleh pengunjung berada di dalam BODY. -->
+<!-- HEADER: bagian kepala website, berisi logo dan menu navigasi. -->
+<header class="site-header">
+  <!-- BRAND: identitas/logo. href index.html mengarah ke halaman Beranda. -->
+ <a class="brand" href="index.html" aria-label="Rasa Betawi - Beranda">
+    <img
+        src="assets/logo-rasa-betawi.png"
+        alt="Logo Rasa Betawi"
+        class="brand-logo"
+    >
+    <span class="brand-name">Rasa<span>Betawi</span><small>Jelajah rasa, kenali budaya</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  <!-- NAV: navigasi multi-halaman. href mengarah ke FILE HTML berbeda. -->
+  <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+    <a href="index.html" >Beranda</a>
+    <a href="cerita.html" >Cerita Betawi</a>
+    <a href="kuliner.html" >Kuliner</a>
+    <a href="jelajah.html" aria-current="page">Jelajah</a>
+    <a href="peta-situs.html">Peta Situs</a>
+    <a href="faq.html">FAQ</a>
+    <a href="hubungi.html" >Hubungi</a>
+  </nav>
+</header>
+<!-- MAIN: konten utama dari halaman yang sedang dibuka. -->
+<main>
+
+<!-- PAGE BANNER: judul halaman Jelajah. -->
+<section class="page-banner explore-banner">
+  <div class="container"><p class="eyebrow">Peta dan media</p><h1>Jelajah Betawi</h1><p>Gunakan peta dan multimedia untuk mengenal Jakarta serta budaya Betawi.</p></div>
+</section>
+<section class="container page-content">
+  <div class="section-heading"><div><p class="eyebrow">Map sites dan image map</p><h2>Jelajahi kawasan Jakarta</h2></div><p>Contoh area peta dapat diklik. Google Maps juga disediakan sebagai peta interaktif.</p></div>
+  <article class="media-panel">
+    <h3>Peta kawasan ilustrasi</h3>
+    <p>Klik titik kawasan pada peta untuk membuka pencarian tempat di Google Maps.</p>
+    <div class="image-map-scroll">
+      <!-- IMAGE MAP: IMG terhubung ke MAP melalui atribut USEMAP. -->
+      <img src="assets/peta-jakarta.svg" alt="Peta ilustrasi Jakarta dengan penanda Jakarta Pusat, Kota Tua, dan Setu Babakan" width="900" height="360" usemap="#petaBetawi">
+      <!-- MAP: mendefinisikan area gambar yang dapat diklik; namanya harus cocok dengan USEMAP. -->
+      <map name="petaBetawi">
+        <!-- AREA: wilayah klik. SHAPE = bentuk; COORDS = koordinat; HREF = tujuan tautan. -->
+        <area shape="circle" coords="260,125,35" href="https://www.google.com/maps/search/kuliner+Jakarta+Pusat/" alt="Jakarta Pusat" title="Cari kuliner Jakarta Pusat">
+        <area shape="circle" coords="610,105,35" href="https://www.google.com/maps/search/kuliner+Kota+Tua+Jakarta/" alt="Kota Tua" title="Cari kuliner Kota Tua">
+        <area shape="circle" coords="690,275,35" href="https://www.google.com/maps/search/kuliner+Setu+Babakan/" alt="Setu Babakan" title="Cari kuliner Setu Babakan">
+      </map>
+    </div>
+    <div class="map-legend"><span>● Jakarta Pusat</span><span>● Kota Tua</span><span>● Setu Babakan</span></div>
+    <h3>Peta Google Maps</h3>
+    <!-- IFRAME: menampilkan halaman/peta dari URL lain di dalam halaman ini. SRC menentukan sumber. -->
+    <iframe class="map" title="Google Maps Jakarta" src="https://www.google.com/maps?q=Jakarta%2C%20Indonesia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="text-link" href="https://www.google.com/maps/search/kuliner+Betawi+Jakarta/" target="_blank" rel="noopener noreferrer">Buka pencarian kuliner Betawi di Google Maps ↗</a>
+  </article>
+  <div class="two-panels">
+    <article class="media-panel">
+    <h2>Video kuliner Betawi</h2>
+      <p>Video disematkan dari YouTube menggunakan iframe.</p>
+      <!-- VIDEO EMBED: video YouTube ditampilkan menggunakan IFRAME. -->
+      <div class="video-frame"><iframe title="Video kuliner Betawi" src="https://www.youtube-nocookie.com/embed/S0H_dmPzY30" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <a class="text-link" href="https://www.youtube.com/watch?v=S0H_dmPzY30" target="_blank" rel="noopener noreferrer">Buka video di YouTube ↗</a>
+    </article>
+  </div>
+  <article class="media-panel iframe-info">
+  <h2>Informasi tambahan</h2>
+    <!-- IFRAME LOKAL: menampilkan file HTML info-betawi.html di dalam halaman Jelajah. -->
+    <iframe title="Informasi budaya Betawi" src="info-betawi.html"></iframe>
+  </article>
+</section>
+
+</main>
+<!-- FOOTER: bagian penutup halaman. -->
+
+<!-- FITUR MUSIK BETAWI: tombol fixed tetap terlihat saat pengunjung menggulir halaman. -->
+<div class="music-widget">
+  <section class="music-panel" id="betawiMusicPanel" hidden aria-label="Pemutar musik Betawi">
+    <div class="music-panel-heading">
+      <strong>Musik Gambang Kromong</strong>
+      <span>Musik tradisional Betawi</span>
+    </div>
+    <div id="betawiMusicPlayer"></div>
+    <small>Video musik oleh <a href="https://www.youtube.com/watch?v=tw15wqrQYps" target="_blank" rel="noopener noreferrer">Tukang Tabuh — Gambang Kromong Instrumental Vol. 1</a>.</small>
+  </section>
+  <button class="music-toggle" id="betawiMusicToggle" type="button"
+          aria-expanded="false" aria-controls="betawiMusicPanel">
+    <span aria-hidden="true">♫</span>
+    <span id="musicToggleText">Putar Musik Betawi</span>
+  </button>
+</div>
+
+<footer class="site-footer">
+ <a class="brand" href="index.html" aria-label="Rasa Betawi - Beranda">
+    <img
+        src="assets/logo-rasa-betawi.png"
+        alt="Logo Rasa Betawi"
+        class="brand-logo"
+    >
+    <span class="brand-name">Rasa<span>Betawi</span><small>Jelajah rasa, kenali budaya<p>by Arif Khoirul</p></small></span>
+  </a>  <div class="footer-links">
+    <a href="index.html">Beranda</a>
+    <a href="cerita.html">Cerita Betawi</a>
+    <a href="kuliner.html">Kuliner</a>
+    <a href="jelajah.html">Jelajah</a>
+    <a href="hubungi.html">Hubungi</a>
+  </div>
+  <small>© 2026 Rasa Betawi — Proyek Tugas Besar Pemrograman Web 1.</small>
+</footer>
+<!-- Akhir BODY. -->
+</body>
+</html>

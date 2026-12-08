@@ -1,0 +1,1338 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap");
+
+/* 1. WARNA DASAR DAN RESET */
+/* :root menyimpan variabel CSS. Ubah --green, --red, --gold, atau --cream untuk mengganti tema. */
+:root {
+    --green: #145b3d;
+    --dark: #0d402c;
+    --red: #bd2632;
+    --gold: #e5ad24;
+    --cream: #fffaf0;
+    --ink: #26352d;
+    --muted: #68766e;
+    --line: #eadfc9;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: #fff;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+button,input,select,textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1100px,calc(100% - 40px));
+    margin: auto;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Lora digunakan untuk judul agar tampil lebih berkarakter dan editorial. */
+h1,h2,h3 {
+    font-family: "Lora", Georgia, serif;
+    line-height: 1.2;
+    color: var(--dark);
+}
+
+h2 {
+    font-size: clamp(26px,3vw,36px);
+    margin: 0 0 14px;
+}
+
+p {
+    margin-top: 0;
+}
+
+/* LOGO RASA BETAWI */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 108px;
+    height: 72px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Ukuran logo pada layar HP */
+@media (max-width: 560px) {
+    .brand-logo {
+        width: 90px;
+        height: 60px;
+    }
+}
+/* 2. HEADER DAN NAVIGASI ANTARHALAMAN */
+/* display:flex menyusun logo dan menu; justify-content mengatur jarak; gap mengatur celah. */
+.site-header {
+    min-height: 76px;
+    padding: 12px max(20px,calc((100% - 1100px)/2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+}
+
+.brand-name>span {
+    color: var(--red);
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .4px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,.main-nav a[aria-current="page"] {
+    color: var(--red);
+    border-color: var(--gold);
+}
+
+.nav-toggle {
+    display: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 11px;
+    background: #fff;
+    color: var(--green);
+    font-size: 18px;
+}
+
+/* 3. BERANDA */
+/* background url memasang gambar latar; cover menutup seluruh area tanpa merusak proporsi foto. */
+.home-hero {
+    min-height: 440px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: #203e2b url("https://www.indonesia.travel/contentassets/f20cff678da84dd1bade294557332ae4/sotobetawi-1.jpg") center 48%/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg,rgba(7,42,28,.94),rgba(7,42,28,.75) 52%,rgba(7,42,28,.16));
+}
+
+.hero-content {
+    width: min(1100px,calc(100% - 40px));
+    margin: auto;
+    padding: 65px 0;
+}
+
+.home-hero .eyebrow {
+    color: #ffda79;
+}
+
+.home-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(40px,6vw,66px);
+    letter-spacing: -1.5px;
+}
+
+.home-hero h1 span {
+    color: #ffda79;
+}
+
+.hero-content>p:not(.eyebrow) {
+    max-width: 570px;
+    color: #fff7e8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-red {
+    background: var(--red);
+    color: #fff;
+}
+
+.button-red:hover {
+    background: #98202a;
+}
+
+.button-outline {
+    border: 1px solid #fff;
+    background: #173a2b9c;
+    color: #fff;
+}
+
+.home-intro {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+    padding-top: 70px;
+    padding-bottom: 55px;
+}
+
+.home-intro p {
+    color: var(--muted);
+}
+
+.text-link {
+    color: var(--green);
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+    color: var(--red);
+}
+
+.home-feature {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    padding-bottom: 75px;
+}
+
+.home-feature article {
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--cream);
+}
+
+.home-feature h3 {
+    margin: 9px 0 6px;
+}
+
+.home-feature p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.home-feature a {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.feature-number {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+}
+
+/* 4. BANNER HALAMAN DALAM */
+/* clamp() membuat ukuran judul fleksibel dengan batas minimum dan maksimum. */
+.page-banner {
+    padding: 54px 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.page-banner h1 {
+    margin: 0 0 10px;
+    font-size: clamp(34px,5vw,48px);
+}
+
+.page-banner p:last-child {
+    margin: 0;
+    color: var(--muted);
+}
+
+.page-content {
+    padding-top: 55px;
+    padding-bottom: 75px;
+}
+
+.subheading {
+    margin-top: 36px;
+}
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.story-layout p {
+    color: #53645a;
+}
+
+.story-layout blockquote {
+    margin: 24px 0 0;
+    padding: 17px 20px;
+    border-left: 4px solid var(--gold);
+    background: var(--cream);
+    color: var(--green);
+    font-weight: 700;
+}
+
+.story-photo {
+    margin: 0;
+}
+
+.story-photo img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.story-photo figcaption {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.story-points {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.story-points article {
+    padding: 18px;
+    background: #f5f8f3;
+    border-radius: 10px;
+}
+
+.story-points h3 {
+    margin: 0 0 6px;
+}
+
+.story-points p,.number-list {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.number-list li {
+    padding: 4px 0;
+}
+
+.more-link {
+    margin-top: 22px;
+}
+
+/* 5. HALAMAN KULINER: KARTU, PENCARIAN, FILTER */
+/* display:grid dan grid-template-columns mengatur kartu menjadi beberapa kolom. */
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 23px;
+}
+
+.section-heading>p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.food-tools {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.food-tools input {
+    width: min(330px,100%);
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.filter-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-btn.active,.filter-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.food-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 25px #25382d0c;
+}
+
+.food-card>img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: var(--cream);
+}
+
+.food-card-body {
+    padding: 16px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #edf5ee;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.food-card h2 {
+    margin: 9px 0 6px;
+    font-size: 20px;
+}
+
+.food-card p {
+    min-height: 48px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.photo-credit {
+    display: block;
+    margin: 0 0 11px;
+    font-size: 10px;
+    color: #78694f;
+}
+
+.detail-btn {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--red);
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.detail-btn:hover {
+    text-decoration: underline;
+}
+
+.empty-message {
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.price-table {
+    margin-top: 60px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background: white;
+    text-align: left;
+}
+
+caption {
+    padding: 13px;
+    text-align: left;
+    color: var(--green);
+    font-weight: 700;
+}
+
+th,td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+}
+
+th {
+    background: var(--green);
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #f6f9f5;
+}
+
+/* 6. HALAMAN JELAJAH: IMAGE MAP, GOOGLE MAPS, MULTIMEDIA, IFRAME */
+/* aspect-ratio menjaga perbandingan ukuran media; iframe mengisi wadahnya. */
+.media-panel {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.media-panel h2 {
+    font-size: 25px;
+}
+
+.media-panel h3 {
+    margin: 0 0 8px;
+    color: var(--green);
+}
+
+.media-panel p,.media-panel small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.image-map-scroll {
+    overflow-x: auto;
+    border-radius: 9px;
+    background: var(--cream);
+}
+
+.image-map-scroll img {
+    width: 900px;
+    height: 360px;
+    max-width: none;
+}
+
+.map-legend {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 12px 0 24px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.map-legend span:nth-child(1) {
+    color: #bd2632;
+}
+
+.map-legend span:nth-child(2) {
+    color: #be8a00;
+}
+
+.map-legend span:nth-child(3) {
+    color: #145b3d;
+}
+
+.map-iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.two-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.two-panels .media-panel {
+    margin: 0;
+}
+
+.media-panel audio {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.media-panel iframe {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.iframe-info {
+    margin-top: 20px;
+}
+
+.iframe-info iframe {
+    height: 260px;
+    border: 1px solid var(--line);
+}
+
+/* 7. HALAMAN HUBUNGI DAN FORM */
+/* :not([type=radio]) memilih input selain radio; radio diatur tersendiri agar tidak melebar. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.contact-copy p {
+    color: var(--muted);
+}
+
+.contact-note {
+    margin-top: 25px;
+    padding: 16px;
+    border-left: 4px solid var(--gold);
+    background: var(--cream);
+}
+
+.contact-note p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+.order-form {
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 28px #25382d0b;
+}
+
+.order-form>label {
+    display: block;
+    margin: 12px 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.order-form label span {
+    color: var(--red);
+}
+
+.order-form input:not([type=radio]):not([type=checkbox]),.order-form select,.order-form textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d9dfd8;
+    border-radius: 7px;
+    background: white;
+}
+
+.order-form input:focus,.order-form select:focus,.order-form textarea:focus {
+    outline: 2px solid #b6d8c2;
+    border-color: var(--green);
+}
+
+.method-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.method-field legend {
+    padding: 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.radio-option input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--green);
+}
+
+.check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+.check-option input {
+    margin-top: 5px;
+}
+
+.order-form .button {
+    margin-top: 15px;
+}
+
+.reset-button {
+    margin-left: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.form-result {
+    margin: 12px 0 0;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 8. FOOTER DAN DIALOG */
+/* ::backdrop mengatur lapisan di belakang dialog. */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 28px max(20px,calc((100% - 1100px)/2));
+    background: var(--dark);
+    color: white;
+}
+
+.footer-brand {
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.site-footer p,.site-footer small {
+    margin: 4px 0 0;
+    color: #d4e2d8;
+    font-size: 11px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-links a {
+    font-size: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.food-dialog {
+    width: min(480px,calc(100% - 30px));
+    padding: 27px;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 18px 75px #0004;
+}
+
+.food-dialog::backdrop {
+    background: #0c2118bd;
+}
+
+.dialog-close {
+    float: right;
+    border: 0;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* 9. TAMPILAN RESPONSIF */
+/* @media mengubah susunan layout berdasarkan lebar layar. */
+@media (max-width:800px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .home-intro,.story-layout,.contact-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .home-feature,.story-points {
+        grid-template-columns: 1fr;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+}
+
+@media (max-width:560px) {
+    .food-grid,.two-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .food-tools {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .food-tools input {
+        width: 100%;
+    }
+
+    .home-hero {
+        min-height: 390px;
+    }
+
+    .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-content {
+        padding-top: 38px;
+    }
+
+    .story-photo img {
+        height: 250px;
+    }
+}
+
+/* 10. PENJELASAN LIST DAN TOMBOL RESET */
+/* UL = unordered list (bullet), OL = ordered list (angka), DL = definition list (istilah/definisi). */
+.ingredient-list {
+    padding-left: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ingredient-list li {
+    padding: 3px 0;
+}
+
+.term-list {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 15px;
+    margin-top: 24px;
+    padding: 18px;
+    background: var(--cream);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.term-list dt {
+    font-weight: 800;
+    color: var(--green);
+}
+
+.term-list dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+.reset-button {
+    margin-left: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    text-decoration: underline;
+    color: var(--red);
+}
+
+/* 11. FAQ: DETAILS DAN SUMMARY
+   DETAILS adalah elemen untuk membuka/menutup jawaban; SUMMARY adalah pertanyaannya.
+*/
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-list details {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    padding: 0 18px;
+}
+
+.faq-list summary {
+    padding: 16px 28px 16px 0;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--green);
+    position: relative;
+    list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-list summary:after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 12px;
+    color: var(--red);
+    font-size: 23px;
+}
+
+.faq-list details[open] summary:after {
+    content: "−";
+}
+
+.faq-list details p {
+    margin: 0;
+    padding: 0 0 17px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.faq-bottom-link {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 11px;
+    background: var(--cream);
+}
+
+.faq-bottom-link p {
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+/* 12. PETA SITUS: KARTU TAUTAN KE FILE HTML LAIN */
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.sitemap-card {
+    display: block;
+    padding: 21px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+    background: #fff;
+    transition: transform .2s,box-shadow .2s;
+}
+
+.sitemap-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px #25382d12;
+}
+
+.sitemap-card>span {
+    display: inline-block;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.sitemap-card h2 {
+    margin: 9px 0;
+    font-size: 21px;
+}
+
+.sitemap-card p {
+    min-height: 55px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.sitemap-card b {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.sitemap-note {
+    margin-top: 24px;
+    padding: 17px 20px;
+    border-left: 4px solid var(--gold);
+    background: var(--cream);
+    font-size: 13px;
+}
+
+/* 13. TOMBOL MUSIK BETAWI MENGAMBANG
+   position:fixed membuat tombol tetap di posisi layar saat halaman digulir.
+   Pemutar audio mengambil file lokal dari folder assets.
+*/
+.music-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.music-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 8px 26px #10251f3d;
+    cursor: pointer;
+}
+
+.music-toggle span:first-child {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.music-toggle:hover {
+    background: var(--red);
+    transform: translateY(-2px);
+}
+
+.music-toggle[aria-expanded="true"] {
+    background: var(--red);
+}
+
+.music-panel {
+    width: min(320px,calc(100vw - 32px));
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fffaf0;
+    box-shadow: 0 12px 35px #10251f38;
+}
+
+.music-panel[hidden] {
+    display: none;
+}
+
+.music-panel-heading {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 9px;
+}
+
+.music-panel-heading strong {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.music-panel-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Pemutar audio lokal menggunakan kontrol bawaan browser. */
+.music-panel audio {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    accent-color: var(--green);
+}
+
+.music-panel small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.music-panel small a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+@media (max-width:800px) {
+    .main-nav {
+        gap: 11px;
+        flex-wrap: wrap;
+    }
+
+    .sitemap-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width:560px) {
+    .sitemap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .music-toggle {
+        padding: 11px 14px;
+    }
+}
+
+/* =========================================================
+   14. EFEK INTERAKTIF DAN ANIMASI SAAT SCROLL
+   ========================================================= */
+
+/* Indikator progres scroll */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 2000;
+    pointer-events: none;
+    background: transparent;
+}
+
+.scroll-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--green),
+        var(--gold),
+        var(--red)
+    );
+    transition: width .08s linear;
+}
+
+/* Animasi ketika konten masuk ke layar */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity .6s ease,
+        transform .6s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Transisi ketika halaman dibuka */
+body.page-enter {
+    animation: pageFadeIn .45s ease both;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Transisi ketika berpindah halaman */
+body.page-leaving {
+    opacity: 0;
+    transform: translateY(7px);
+    transition:
+        opacity .22s ease,
+        transform .22s ease;
+    pointer-events: none;
+}
+
+/* Efek hover kartu */
+.food-card,
+.home-feature article {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.food-card:hover,
+.home-feature article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #25382d16;
+}
+
+/* Pengaturan bagi pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body.page-enter {
+        animation: none;
+    }
+
+    body.page-leaving {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .scroll-progress span,
+    .food-card,
+    .home-feature article {
+        transition: none;
+    }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: menyatakan dokumen menggunakan standar HTML5. -->
+<html lang="id">
+<head>
+  <!-- HEAD: metadata, judul tab, dan tautan file pendukung. -->
+  <!-- META CHARSET: mengatur encoding karakter agar teks tampil benar. -->
+  <meta charset="UTF-8">
+  <!-- META VIEWPORT: membantu tampilan menyesuaikan lebar layar HP/tablet. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cerita budaya dan kuliner Betawi.">
+  <title>Cerita Betawi | Rasa Betawi</title>
+  <!-- LINK CSS: memanggil file style.css untuk mengatur desain halaman. -->
+  <link rel="stylesheet" href="style.css">
+  <!-- SCRIPT DEFER: memanggil JavaScript setelah HTML diproses. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- BODY: semua konten yang terlihat oleh pengunjung berada di dalam BODY. -->
+<!-- HEADER: bagian kepala website, berisi logo dan menu navigasi. -->
+<header class="site-header">
+  <!-- BRAND: identitas/logo. href index.html mengarah ke halaman Beranda. -->
+<a class="brand" href="index.html" aria-label="Rasa Betawi - Beranda">
+    <img
+        src="assets/logo-rasa-betawi.png"
+        alt="Logo Rasa Betawi"
+        class="brand-logo"
+    >
+    <span class="brand-name">Rasa<span>Betawi</span><small>Jelajah rasa, kenali budaya</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  <!-- NAV: navigasi multi-halaman. href mengarah ke FILE HTML berbeda. -->
+  <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+    <a href="index.html" >Beranda</a>
+    <a href="cerita.html" aria-current="page">Cerita Betawi</a>
+    <a href="kuliner.html" >Kuliner</a>
+    <a href="jelajah.html" >Jelajah</a>
+    <a href="peta-situs.html">Peta Situs</a>
+    <a href="faq.html">FAQ</a>
+    <a href="hubungi.html" >Hubungi</a>
+  </nav>
+</header>
+<!-- MAIN: konten utama dari halaman yang sedang dibuka. -->
+<main>
+
+<!-- PAGE BANNER: judul halaman Cerita Betawi. -->
+<section class="page-banner story-banner">
+  <div class="container"><p class="eyebrow">Mengenal akar tradisi</p><h1>Cerita Kuliner Betawi</h1><p>Ragam rasa yang tumbuh bersama perjalanan masyarakat Jakarta.</p></div>
+</section>
+<section class="container page-content">
+  <div class="story-layout">
+    <div>
+      <p class="eyebrow">Warisan budaya</p><h2>Lebih dari sekadar makanan</h2>
+      <p>Kuliner Betawi berkembang dalam masyarakat Jakarta yang sejak lama menjadi tempat pertemuan berbagai kelompok dan tradisi. Perjumpaan budaya tersebut turut memengaruhi bahan, bumbu, teknik memasak, serta cara penyajian makanan.</p>
+      <p>Hidangan seperti soto Betawi, kerak telor, ketoprak, nasi uduk, asinan Betawi, dan bir pletok menjadi contoh sajian yang dikenal luas. Sebagian hidangan hadir dalam keseharian, sementara lainnya lekat dengan suasana pasar, perayaan, atau kegiatan keluarga.</p>
+      <!-- BLOCKQUOTE: menampilkan kutipan. -->
+      <blockquote>“Mengenal makanan tradisional adalah salah satu cara sederhana untuk mengenal budaya di baliknya.”</blockquote>
+    </div>
+    <!-- FIGURE: mengelompokkan gambar dan keterangannya. -->
+    <figure class="story-photo">
+      <!-- IMG: menampilkan gambar. SRC = lokasi gambar; ALT = teks alternatif; WIDTH/HEIGHT = ukuran jika dicantumkan. -->
+      <img src="https://awsimages.detik.net.id/community/media/visual/2022/06/23/penjual-kerak-telor-legendaris-prj-9.jpeg?w=1200" alt="Pedagang sedang menyiapkan kerak telor tradisional">
+      <figcaption>Kerak telor merupakan salah satu jajanan yang dikenal sebagai kuliner Betawi. <a href="https://food.detik.com/info-kuliner/d-6787699/5-kuliner-khas-betawi-ini-masih-eksis-gabus-pucung-hingga-kerak-telor" target="_blank" rel="noopener noreferrer">Sumber foto</a>.</figcaption>
+    </figure>
+  </div>
+  <div class="story-points">
+    <article><h3>Ragam bahan</h3><p>Kelapa, santan, beras, sayuran, daging, dan aneka rempah kerap dijumpai dalam sajian tradisional.</p></article>
+    <article><h3>Warna Betawi</h3><p>Merah, kuning, hijau, dan putih sering dijumpai dalam ornamen, kesenian, serta ragam hias Betawi.</p></article>
+    <article><h3>Warisan sehari-hari</h3><p>Penjual makanan tradisional turut menjaga agar sajian khas tetap dikenal lintas generasi.</p></article>
+  </div>
+  <h2 class="subheading">Cara ikut mengenalkan kuliner lokal</h2>
+  <!-- OL (ORDERED LIST): daftar berurutan/bernomor. LI adalah satu item daftar. -->
+  <ol class="number-list">
+    <li>Mengenali nama, bahan, dan cerita makanan tradisional.</li>
+    <li>Mendukung pedagang atau usaha kuliner lokal.</li>
+    <li>Membagikan informasi dan pengalaman secara bertanggung jawab.</li>
+  </ol>
+
+  <!-- UL (UNORDERED LIST): daftar tanpa urutan angka, biasanya tampil sebagai bullet. -->
+  <h3>Contoh bahan kuliner Betawi</h3>
+  <ul class="ingredient-list">
+    <li>Kelapa dan santan</li>
+    <li>Beras ketan dan beras</li>
+    <li>Jahe, serai, dan aneka rempah</li>
+  </ul>
+
+  <!-- DL (DEFINITION LIST): DT adalah istilah; DD adalah penjelasan istilah. -->
+  <dl class="term-list">
+    <dt>Kuliner tradisional</dt>
+    <dd>Hidangan yang dikenal dan diwariskan dalam suatu budaya.</dd>
+    <dt>Rempah</dt>
+    <dd>Bahan alami yang memberi aroma dan cita rasa.</dd>
+  </dl>
+
+  <p class="more-link"><a href="kuliner.html">Lihat hidangan khas Betawi →</a></p>
+</section>
+
+</main>
+<!-- FOOTER: bagian penutup halaman. -->
+
+<!-- FITUR MUSIK BETAWI: tombol fixed tetap terlihat saat pengunjung menggulir halaman. -->
+<div class="music-widget">
+  <section class="music-panel" id="betawiMusicPanel" hidden aria-label="Pemutar musik Betawi">
+    <div class="music-panel-heading">
+      <strong>Musik Gambang Kromong</strong>
+      <span>Musik tradisional Betawi</span>
+    </div>
+    <div id="betawiMusicPlayer"></div>
+    <small>Video musik oleh <a href="https://www.youtube.com/watch?v=tw15wqrQYps" target="_blank" rel="noopener noreferrer">Tukang Tabuh — Gambang Kromong Instrumental Vol. 1</a>.</small>
+  </section>
+  <button class="music-toggle" id="betawiMusicToggle" type="button"
+          aria-expanded="false" aria-controls="betawiMusicPanel">
+    <span aria-hidden="true">♫</span>
+    <span id="musicToggleText">Putar Musik Betawi</span>
+  </button>
+</div>
+
+<footer class="site-footer">
+ <a class="brand" href="index.html" aria-label="Rasa Betawi - Beranda">
+    <img
+        src="assets/logo-rasa-betawi.png"
+        alt="Logo Rasa Betawi"
+        class="brand-logo"
+    >
+    <span class="brand-name">Rasa<span>Betawi</span><small>Jelajah rasa, kenali budaya<p>by Arif Khoirul</p></small></span>
+  </a>  <div class="footer-links">
+    <a href="index.html">Beranda</a>
+    <a href="cerita.html">Cerita Betawi</a>
+    <a href="kuliner.html">Kuliner</a>
+    <a href="jelajah.html">Jelajah</a>
+    <a href="hubungi.html">Hubungi</a>
+  </div>
+  <small>© 2026 Rasa Betawi — Proyek Tugas Besar Pemrograman Web 1.</small>
+</footer>
+<!-- Akhir BODY. -->
+</body>
+</html>
